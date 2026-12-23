@@ -1,6 +1,7 @@
 # YouTube Playlist MP4 Downloader (Desktop GUI)
 
 A simple Windows desktop app (with `.exe` packaging) for downloading YouTube playlists as merged MP4 files.
+Link: https://tanmayapatra369.github.io/yt-playlist-downloader
 
 ## Features
 
