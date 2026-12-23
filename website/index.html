@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayFetch — YouTube Playlist MP4 Downloader for Windows</title>
+  <meta
+    name="description"
+    content="Download YouTube playlists as clean, numbered MP4 files with a simple desktop app. Preview videos, pick exact items with checkboxes, and verify every file automatically."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M8 5.5v13l10-6.5-10-6.5z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">PlayFetch</span>
+        <span class="version-pill" id="header-version">v2.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="#download" class="btn btn-sm btn-primary">Download .exe</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Free Windows Desktop App • No Terminal Required
+          </div>
+          <h1>
+            Download YouTube Playlists as
+            <span class="gradient-text">Clean MP4s</span>
+          </h1>
+          <p class="hero-subtitle">
+            Paste a playlist link, choose quality, preview every video with
+            checkboxes, and save numbered MP4 files straight to your laptop.
+            Fast, local, and verified with FFprobe.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              id="hero-download-exe"
+              href="../dist/YouTubePlaylistDownloader.exe"
+              download="YouTubePlaylistDownloader.exe"
+              class="btn btn-lg btn-primary"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Download for Windows (.exe)
+            </a>
+            <a href="#preview" class="btn btn-lg btn-ghost">Try Interactive Preview</a>
+          </div>
+
+          <div class="hero-meta">
+            <span>Windows 10 / 11 (64-bit)</span>
+            <span>•</span>
+            <span id="hero-exe-size">25.3 MB</span>
+            <span>•</span>
+            <span>100% Local — No Server Limits</span>
+          </div>
+        </div>
+
+        <!-- Interactive Desktop App Preview -->
+        <div class="app-mockup-wrap" id="preview">
+          <div class="app-window">
+            <div class="window-titlebar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="window-title">YouTube Playlist MP4 Downloader</span>
+              <span class="demo-badge">Interactive Preview</span>
+            </div>
+
+            <div class="window-body">
+              <div class="mock-card">
+                <div class="mock-row">
+                  <label for="demo-url">1. Playlist Link</label>
+                  <input
+                    id="demo-url"
+                    type="text"
+                    value="https://www.youtube.com/playlist?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf"
+                    readonly
+                  />
+                </div>
+
+                <div class="mock-row-split">
+                  <div class="mock-row">
+                    <label for="demo-quality">2. Quality</label>
+                    <select id="demo-quality">
+                      <option value="720p">720p (H.264 + AAC)</option>
+                      <option value="1080p" selected>1080p (H.264 + AAC)</option>
+                      <option value="1440p">1440p (VP9/AV1 or H.264)</option>
+                      <option value="2160p">2160p 4K (VP9/AV1 or H.264)</option>
+                    </select>
+                  </div>
+                  <div class="mock-row">
+                    <label for="demo-count">3. Videos</label>
+                    <input id="demo-count" type="text" value="all" placeholder="all, 3, or 1-3" />
+                  </div>
+                </div>
+
+                <div class="mock-check-line">
+                  <label class="inline-check">
+                    <input type="checkbox" checked />
+                    <span>4. Number filenames by playlist position (01 - Title.mp4)</span>
+                  </label>
+                  <button type="button" class="btn btn-sm btn-accent" id="demo-details-btn">
+                    Get Details
+                  </button>
+                </div>
+              </div>
+
+              <div class="mock-checklist-card">
+                <div class="mock-checklist-head">
+                  <span id="demo-playlist-status">Python Full Course • 5 videos</span>
+                  <span id="demo-selected-count">4 / 4 available selected</span>
+                </div>
+                <div class="mock-checklist" id="demo-checklist"></div>
+                <div class="mock-download-bar">
+                  <div class="mock-progress-track">
+                    <div class="mock-progress-fill" id="demo-progress-fill"></div>
+                  </div>
+                  <div class="mock-download-foot">
+                    <span id="demo-progress-text">Click checkboxes or test "Download Selected"</span>
+                    <button type="button" class="btn btn-sm btn-primary" id="demo-download-btn">
+                      Download Selected
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong>Runs on Your Laptop</strong>
+          <span>Uses your own IP — avoids cloud downloader blocks</span>
+        </div>
+        <div class="trust-item">
+          <strong>Video + Audio Merged</strong>
+          <span>Always saves ready-to-play MP4 files</span>
+        </div>
+        <div class="trust-item">
+          <strong>FFprobe Verified</strong>
+          <span>Confirms every file has valid video & audio streams</span>
+        </div>
+        <div class="trust-item">
+          <strong>Auto Resume & Archive</strong>
+          <span>Skips already-finished videos if interrupted</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for Reliability, Designed for Everyone</h2>
+          <p>
+            No scary command-line flags. Just four clear options, a visual
+            checkbox list, and industrial-strength error recovery underneath.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">1</div>
+            <h3>4-Option Simple Setup</h3>
+            <p>
+              Paste your YouTube playlist link, pick max quality, choose how many
+              videos to pre-select, and keep numbered filenames on or off.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">2</div>
+            <h3>Visual Video Checkboxes</h3>
+            <p>
+              Click <strong>Get Details</strong> to inspect the playlist before
+              downloading anything. Check or uncheck any individual video.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">3</div>
+            <h3>Smart MP4 Compatibility</h3>
+            <p>
+              Prefers H.264 + AAC at 1080p and below for universal playback. For
+              1440p and 4K, choose fast VP9/AV1 in MP4 or H.264 conversion.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">4</div>
+            <h3>Skips Broken Videos</h3>
+            <p>
+              Private, deleted, age-restricted, and region-blocked videos are
+              clearly flagged and skipped without stopping the rest of your playlist.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">5</div>
+            <h3>Retries & Resumes</h3>
+            <p>
+              Transient network drops retry automatically with backoff. Finished
+              videos are tracked in <code>download_archive.txt</code> so reruns pick up cleanly.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">6</div>
+            <h3>Zero Duplicate Overwrites</h3>
+            <p>
+              Sanitizes titles for Windows, macOS, and Linux, handles duplicate
+              video titles safely, and writes a complete session log.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>Three Steps to Your Entire Playlist</h2>
+          <p>From link to verified MP4 files in under a minute.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Paste Link & Pick Quality</h3>
+            <p>
+              Paste any YouTube or YouTube Music playlist URL, select up to
+              4K quality, and leave numbering enabled for tidy sorting.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Click "Get Details"</h3>
+            <p>
+              The app loads the full video list without downloading media.
+              Check or uncheck exactly the videos you want.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Download & Watch Offline</h3>
+            <p>
+              Watch live speed, percentage, and ETA per video. Every finished
+              MP4 is verified with <code>ffprobe</code> before finishing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2>Download PlayFetch for Windows</h2>
+          <p>Choose the package that fits your setup.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card download-card-primary">
+            <div class="card-badge">Recommended</div>
+            <h3>Standalone Windows App</h3>
+            <p class="card-desc">
+              Lightweight single-file <code>.exe</code> for PCs that already
+              have FFmpeg and Deno installed (or installable in 2 commands).
+            </p>
+            <ul class="spec-list">
+              <li>File: <code>YouTubePlaylistDownloader.exe</code></li>
+              <li>Size: <span id="card-exe-size">25.3 MB</span></li>
+              <li>OS: Windows 10 / 11 (64-bit)</li>
+            </ul>
+            <a
+              id="card-download-exe"
+              href="../dist/YouTubePlaylistDownloader.exe"
+              download="YouTubePlaylistDownloader.exe"
+              class="btn btn-lg btn-primary btn-full"
+            >
+              Download .exe
+            </a>
+            <div class="checksum-box">
+              <span>SHA-256:</span>
+              <code id="exe-sha256">54772DD6935DC99EDF37135EC263B95826A1C23E77B4486C841CA2F8AE934386</code>
+              <button type="button" class="copy-btn" data-copy-target="exe-sha256">Copy</button>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div class="card-badge card-badge-muted">Zero-Setup Bundle</div>
+            <h3>Portable All-in-One ZIP</h3>
+            <p class="card-desc">
+              Includes <code>ffmpeg.exe</code>, <code>ffprobe.exe</code>, and
+              <code>deno.exe</code> inside <code>bin\</code>. Unzip and run anywhere.
+            </p>
+            <ul class="spec-list">
+              <li>File: <code>YouTubePlaylistDownloader-Portable.zip</code></li>
+              <li>Size: <span id="card-portable-size">~250 MB (includes FFmpeg & Deno)</span></li>
+              <li>No separate installs required</li>
+            </ul>
+            <button
+              type="button"
+              id="card-download-portable"
+              class="btn btn-lg btn-secondary btn-full"
+            >
+              Download Portable ZIP
+            </button>
+            <div class="prereq-note">
+              <strong>Using the standalone .exe?</strong> Install prerequisites once in PowerShell:
+              <div class="cmd-line">
+                <code id="winget-cmd">winget install Gyan.FFmpeg DenoLand.Deno</code>
+                <button type="button" class="copy-btn" data-copy-target="winget-cmd">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="smartscreen-banner">
+          <strong>Windows SmartScreen Note:</strong> Because this is an
+          independent app without a paid EV code-signing certificate, Windows
+          may show <em>"Windows protected your PC"</em> on first run. Click
+          <strong>More info → Run anyway</strong>, or verify the SHA-256 hash above.
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Do visitors need Python installed to run the .exe?</summary>
+            <p>
+              No. The Python 3.12 runtime and <code>yt-dlp</code> are packaged inside
+              <code>YouTubePlaylistDownloader.exe</code>. If you distribute the Portable
+              ZIP build (generated with <code>-BundleTools</code>), users don't need
+              FFmpeg or Deno installed either.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why is a desktop app better than an online YouTube downloader site?</summary>
+            <p>
+              Online converter sites share one server IP, so YouTube constantly
+              rate-limits or blocks them, caps resolution at 720p, or fills pages
+              with popups. Running locally uses your own connection, supports full
+              1080p/4K MP4s, and saves directly into your Downloads folder.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I pause or resume a large playlist download?</summary>
+            <p>
+              Yes. Click <strong>Cancel</strong> anytime. Completed videos are saved
+              in <code>download_archive.txt</code> inside your save folder, and partial
+              downloads resume automatically on your next run.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if a video in the playlist is private or deleted?</summary>
+            <p>
+              Unavailable videos are marked in gray when you click
+              <strong>Get Details</strong>. If a video becomes unavailable mid-download,
+              it is skipped with a clear reason logged while the rest of the playlist
+              continues normally.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PlayFetch — YouTube Playlist MP4 Downloader</span>
+      <span>Powered by yt-dlp, FFmpeg, and Deno</span>
+    </div>
+  </footer>
+
+  <!-- Modal for Portable ZIP / Hosting Info -->
+  <div class="modal-backdrop" id="info-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title">Portable ZIP Package</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <p>
+          To generate and host the self-contained Portable ZIP (with FFmpeg,
+          ffprobe, and Deno bundled inside <code>bin\</code>), run:
+        </p>
+        <pre><code>powershell -ExecutionPolicy Bypass -File .\build_exe.ps1 -BundleTools</code></pre>
+        <p>
+          Then zip <code>dist\YouTubePlaylistDownloader\</code> and paste its
+          download URL into <code>website/config.js</code> under
+          <code>portableZipUrl</code>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
